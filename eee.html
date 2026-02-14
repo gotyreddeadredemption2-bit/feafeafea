@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Valentine?</title>
+
+<style>
+    body {
+        margin: 0;
+        height: 100vh;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        flex-direction: column;
+        font-family: Arial, sans-serif;
+        background-color: #ffe6f0;
+        overflow: hidden;
+    }
+
+    h1 {
+        font-size: 2.5rem;
+        margin-bottom: 40px;
+        text-align: center;
+        z-index: 1;
+    }
+
+    .button-container {
+        position: relative;
+        width: 100%;
+        height: 300px;
+        z-index: 1;
+    }
+
+    button {
+        padding: 15px 30px;
+        font-size: 18px;
+        border: none;
+        border-radius: 12px;
+        cursor: pointer;
+        position: absolute;
+        transition: all 0.3s ease;
+    }
+
+    #yesBtn {
+        background-color: #ff4d6d;
+        color: white;
+        left: 40%;
+        top: 40%;
+    }
+
+    #noBtn {
+        background-color: #333;
+        color: white;
+        left: 55%;
+        top: 40%;
+    }
+
+    /* Imagen pantalla completa */
+    #fullscreenImage {
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 100vw;
+        height: 100vh;
+        object-fit: cover;
+        display: none;
+        z-index: 999;
+    }
+</style>
+</head>
+
+<body>
+
+<h1>Do you want to be my Valentine?</h1>
+
+<div class="button-container">
+    <button id="yesBtn">Yes ❤️</button>
+    <button id="noBtn">No</button>
+</div>
+
+<img id="fullscreenImage">
+
+<script>
+let noClicks = 0;
+let usedPositions = [];
+
+const noBtn = document.getElementById("noBtn");
+const yesBtn = document.getElementById("yesBtn");
+const fullscreenImage = document.getElementById("fullscreenImage");
+
+function getRandomPosition() {
+    const container = document.querySelector(".button-container");
+    const maxX = container.clientWidth - noBtn.offsetWidth;
+    const maxY = container.clientHeight - noBtn.offsetHeight;
+
+    let x, y, positionKey;
+
+    do {
+        x = Math.floor(Math.random() * maxX);
+        y = Math.floor(Math.random() * maxY);
+        positionKey = `${x}-${y}`;
+    } while (usedPositions.includes(positionKey));
+
+    usedPositions.push(positionKey);
+    return { x, y };
+}
+
+noBtn.addEventListener("click", () => {
+    noClicks++;
+
+    if (noClicks >= 5) {
+        fullscreenImage.src = "63a646cca9312.jpeg";
+        fullscreenImage.style.display = "block";
+
+        setTimeout(() => {
+            location.reload();
+        }, 3000);
+    } else {
+        const newPos = getRandomPosition();
+        noBtn.style.left = newPos.x + "px";
+        noBtn.style.top = newPos.y + "px";
+    }
+});
+
+yesBtn.addEventListener("click", () => {
+    fullscreenImage.src = "https://images.unsplash.com/photo-1518199266791-5375a83190b7";
+    fullscreenImage.style.display = "block";
+});
+</script>
+
+</body>
+</html>
+
